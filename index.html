@@ -3,124 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Türkiye Roleplay LSPD</title>
+<title>LSPD Personel Girişi</title>
 
 <style>
-
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#0d1117;
-color:white;
+    background:#0d1117;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
 }
 
-header{
-background:#001f3f;
-padding:25px;
-text-align:center;
+#loginBox{
+    background:#161b22;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
 }
 
-nav{
-background:#03254c;
-padding:15px;
-text-align:center;
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
 }
 
-nav a{
-color:white;
-text-decoration:none;
-margin:15px;
-font-weight:bold;
+button{
+    background:#0074D9;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
 }
 
-.hero{
-padding:80px 20px;
-text-align:center;
+#site{
+    display:none;
 }
-
-.btn{
-display:inline-block;
-padding:15px 25px;
-background:#0074D9;
-color:white;
-text-decoration:none;
-border-radius:8px;
-}
-
-.cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-padding:30px;
-}
-
-.card{
-background:#161b22;
-width:250px;
-padding:20px;
-border-radius:10px;
-}
-
-footer{
-background:#001f3f;
-padding:20px;
-text-align:center;
-}
-
 </style>
 </head>
-
 <body>
 
-<header>
-<h1>🚔 Türkiye Roleplay LSPD</h1>
-<p>Los Santos Police Department</p>
-</header>
+<div id="loginBox">
+    <h2>🚔 LSPD Personel Girişi</h2>
 
-<nav>
-<a href="#">Ana Sayfa</a>
-<a href="#">Personel</a>
-<a href="#">Başvuru</a>
-<a href="#">Prosedürler</a>
-</nav>
+    <input type="password" id="password" placeholder="Şifre">
 
-<section class="hero">
-<h2>Koruma ve Hizmet</h2>
-<p>Türkiye Roleplay LSPD Resmi Web Sitesi</p>
+    <br>
 
-<a class="btn" href="#">
-Discord Sunucusuna Katıl
-</a>
-</section>
+    <button onclick="giris()">Giriş Yap</button>
 
-<section class="cards">
-
-<div class="card">
-<h3>📢 Duyurular</h3>
-<p>Departman duyuruları burada paylaşılır.</p>
+    <p id="hata"></p>
 </div>
 
-<div class="card">
-<h3>📋 Ceza Prosedürleri</h3>
-<p>Güncel ceza ve işlem prosedürleri.</p>
+<div id="site">
 </div>
 
-<div class="card">
-<h3>📝 UPR Başvuruları</h3>
-<p>Departmana katılmak için başvurun.</p>
-</div>
+<script>
+function giris(){
 
-<div class="card">
-<h3>👮 Personel Listesi</h3>
-<p>Aktif personel ve rütbeler.</p>
-</div>
+    let sifre = document.getElementById("password").value;
 
-</section>
+    if(sifre === "LSPD2026"){
+        window.location.href = "anasayfa.html";
+    }
+    else{
+        document.getElementById("hata").innerHTML =
+        "Hatalı şifre!";
+    }
 
-<footer>
-© Türkiye Roleplay LSPD
-</footer>
+}
+</script>
 
 </body>
 </html>
