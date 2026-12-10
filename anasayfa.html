@@ -29,11 +29,35 @@ box-shadow:0 0 10px #003cff;
 }
 
 }
-header{
+header{header::before{
+content:"";
+position:absolute;
+top:0;
+left:-300px;
+width:300px;
+height:100%;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(0,150,255,0.6),
+transparent
+);
+animation:sirenMove 3s linear infinite;
+}
+
+@keyframes sirenMove{
+0%{
+left:-300px;
+}
+100%{
+left:100%;
+}
+}
 background:#001f3f;
 padding:20px;
 text-align:center;
-animation: policeGlow 3s infinite;
+position:relative;
+overflow:hidden;
 }
 
 .cards{
